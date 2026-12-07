@@ -1,0 +1,11 @@
+{
+  "id": "aux_brain",
+  "name": "Brain on aux tracks",
+  "description": "The Brain also transposes and snaps notes on the MIDI and CV aux tracks: sequenced steps, keys and MIDI in.",
+  "note": "Experimental. Held notes keep their pitch when the chord changes, as on tracks 1-8.",
+  "claims": [],
+  "actions": [],
+  "capabilities": [
+    "aux_brain"
+  ]
+}
