@@ -21,6 +21,7 @@ Some have their own sound tests in `tests/`.
 | Extension | What it shows |
 | --- | --- |
 | [Retrospective capture](extensions/capture) | Double-tap Record to replace the sequence with what you just played: claims a key, replaces notes with Undo, tests its gesture with fake actions |
+| [Patterns on MIDI CC](extensions/pattern_cc) | MIDI CC 108 to 123 play pattern 1 to 16 on track 1 to 16: a settings extension, only `extension.json` declaring the SDK's `pattern_cc` capability |
 
 Each extension folder holds `extension.json` (its ID, the builder's text, and the
 claims and actions it uses from the SDK's registry), `extension.cpp` and its
