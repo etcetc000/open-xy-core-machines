@@ -1,0 +1,11 @@
+{
+  "id": "pattern_cc",
+  "name": "Patterns on MIDI CC",
+  "description": "CC 60 to 75 play pattern 1 to 16 on track 1 to 16. A value above the track's pattern count is ignored.",
+  "note": "Experimental. A launch writes the current scene's pattern choice, the same thing changing a scene on the XY does.",
+  "claims": [],
+  "actions": [],
+  "capabilities": [
+    "pattern_cc"
+  ]
+}
