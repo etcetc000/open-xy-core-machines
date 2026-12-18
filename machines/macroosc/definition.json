@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "macroosc",
   "name": "Macro Osc",
   "press": "page",
@@ -11,56 +11,199 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "csaw",
-          "mrph",
-          "swsq",
-          "fold",
-          "buzz",
-          "sqsb",
-          "swsb",
-          "sqsy",
-          "swsy",
-          "saw3",
-          "sqr3",
-          "tri3",
-          "sin3",
-          "ring",
-          "swrm",
-          "comb",
-          "toy*",
-          "zlpf",
-          "zpkf",
-          "zbpf",
-          "zhpf",
-          "vosm",
-          "vowl",
-          "vfof",
-          "harm",
-          "fm",
-          "fbfm",
-          "wtfm",
-          "pluk",
-          "bowd",
-          "blow",
-          "flut",
-          "bell",
-          "drum",
-          "kick",
-          "cymb",
-          "snar",
-          "wtbl",
-          "wmap",
-          "wlin",
-          "wtx4",
-          "nois",
-          "twnq",
-          "clkn",
-          "clou",
-          "prtc",
-          "qpsk"
+          {
+            "id": "csaw",
+            "label": "csaw"
+          },
+          {
+            "id": "mrph",
+            "label": "mrph"
+          },
+          {
+            "id": "swsq",
+            "label": "swsq"
+          },
+          {
+            "id": "fold",
+            "label": "fold"
+          },
+          {
+            "id": "buzz",
+            "label": "buzz"
+          },
+          {
+            "id": "sqsb",
+            "label": "sqsb"
+          },
+          {
+            "id": "swsb",
+            "label": "swsb"
+          },
+          {
+            "id": "sqsy",
+            "label": "sqsy"
+          },
+          {
+            "id": "swsy",
+            "label": "swsy"
+          },
+          {
+            "id": "saw3",
+            "label": "saw3"
+          },
+          {
+            "id": "sqr3",
+            "label": "sqr3"
+          },
+          {
+            "id": "tri3",
+            "label": "tri3"
+          },
+          {
+            "id": "sin3",
+            "label": "sin3"
+          },
+          {
+            "id": "ring",
+            "label": "ring"
+          },
+          {
+            "id": "swrm",
+            "label": "swrm"
+          },
+          {
+            "id": "comb",
+            "label": "comb"
+          },
+          {
+            "id": "toy",
+            "label": "toy*"
+          },
+          {
+            "id": "zlpf",
+            "label": "zlpf"
+          },
+          {
+            "id": "zpkf",
+            "label": "zpkf"
+          },
+          {
+            "id": "zbpf",
+            "label": "zbpf"
+          },
+          {
+            "id": "zhpf",
+            "label": "zhpf"
+          },
+          {
+            "id": "vosm",
+            "label": "vosm"
+          },
+          {
+            "id": "vowl",
+            "label": "vowl"
+          },
+          {
+            "id": "vfof",
+            "label": "vfof"
+          },
+          {
+            "id": "harm",
+            "label": "harm"
+          },
+          {
+            "id": "fm",
+            "label": "fm"
+          },
+          {
+            "id": "fbfm",
+            "label": "fbfm"
+          },
+          {
+            "id": "wtfm",
+            "label": "wtfm"
+          },
+          {
+            "id": "pluk",
+            "label": "pluk"
+          },
+          {
+            "id": "bowd",
+            "label": "bowd"
+          },
+          {
+            "id": "blow",
+            "label": "blow"
+          },
+          {
+            "id": "flut",
+            "label": "flut"
+          },
+          {
+            "id": "bell",
+            "label": "bell"
+          },
+          {
+            "id": "drum",
+            "label": "drum"
+          },
+          {
+            "id": "kick",
+            "label": "kick"
+          },
+          {
+            "id": "cymb",
+            "label": "cymb"
+          },
+          {
+            "id": "snar",
+            "label": "snar"
+          },
+          {
+            "id": "wtbl",
+            "label": "wtbl"
+          },
+          {
+            "id": "wmap",
+            "label": "wmap"
+          },
+          {
+            "id": "wlin",
+            "label": "wlin"
+          },
+          {
+            "id": "wtx4",
+            "label": "wtx4"
+          },
+          {
+            "id": "nois",
+            "label": "nois"
+          },
+          {
+            "id": "twnq",
+            "label": "twnq"
+          },
+          {
+            "id": "clkn",
+            "label": "clkn"
+          },
+          {
+            "id": "clou",
+            "label": "clou"
+          },
+          {
+            "id": "prtc",
+            "label": "prtc"
+          },
+          {
+            "id": "qpsk",
+            "label": "qpsk"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "timbre",
@@ -71,7 +214,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "color",
@@ -82,7 +227,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "fm_ratio",
@@ -105,7 +252,10 @@
           8
         ]
       },
-      "display": "ratio"
+      "slot": 3,
+      "unit": "ratio",
+      "caption": "valueWithUnit",
+      "precision": 1
     },
     {
       "id": "fm_depth",
@@ -117,7 +267,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "bits",
@@ -129,7 +281,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "rate",
@@ -141,7 +295,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "drift",
@@ -153,7 +309,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -193,5 +351,98 @@
       "texts": 16,
       "palette": 8
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "model",
+        false,
+        [
+          "csaw",
+          "mrph",
+          "swsq",
+          "fold",
+          "buzz",
+          "sqsb",
+          "swsb",
+          "sqsy",
+          "swsy",
+          "saw3",
+          "sqr3",
+          "tri3",
+          "sin3",
+          "ring",
+          "swrm",
+          "comb",
+          "toy",
+          "zlpf",
+          "zpkf",
+          "zbpf",
+          "zhpf",
+          "vosm",
+          "vowl",
+          "vfof",
+          "harm",
+          "fm",
+          "fbfm",
+          "wtfm",
+          "pluk",
+          "bowd",
+          "blow",
+          "flut",
+          "bell",
+          "drum",
+          "kick",
+          "cymb",
+          "snar",
+          "wtbl",
+          "wmap",
+          "wlin",
+          "wtx4",
+          "nois",
+          "twnq",
+          "clkn",
+          "clou",
+          "prtc",
+          "qpsk"
+        ]
+      ],
+      [
+        "timbre",
+        false,
+        []
+      ],
+      [
+        "color",
+        false,
+        []
+      ],
+      [
+        "fm_ratio",
+        false,
+        []
+      ],
+      [
+        "fm_depth",
+        false,
+        []
+      ],
+      [
+        "bits",
+        false,
+        []
+      ],
+      [
+        "rate",
+        false,
+        []
+      ],
+      [
+        "drift",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

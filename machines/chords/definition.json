@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "chords",
   "name": "Chords",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 63
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "direction",
@@ -21,13 +23,27 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "up",
-          "down",
-          "alternate",
-          "random"
+          {
+            "id": "up",
+            "label": "up"
+          },
+          {
+            "id": "down",
+            "label": "down"
+          },
+          {
+            "id": "alternate",
+            "label": "alternate"
+          },
+          {
+            "id": "random",
+            "label": "random"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 1,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "voicing",
@@ -36,22 +52,63 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "-6",
-          "-5",
-          "-4",
-          "-3",
-          "-2",
-          "-1",
-          "0",
-          "+1",
-          "+2",
-          "+3",
-          "+4",
-          "+5",
-          "+6"
+          {
+            "id": "choice0",
+            "label": "-6"
+          },
+          {
+            "id": "choice1",
+            "label": "-5"
+          },
+          {
+            "id": "choice2",
+            "label": "-4"
+          },
+          {
+            "id": "choice3",
+            "label": "-3"
+          },
+          {
+            "id": "choice4",
+            "label": "-2"
+          },
+          {
+            "id": "choice5",
+            "label": "-1"
+          },
+          {
+            "id": "choice6",
+            "label": "0"
+          },
+          {
+            "id": "choice7",
+            "label": "+1"
+          },
+          {
+            "id": "choice8",
+            "label": "+2"
+          },
+          {
+            "id": "choice9",
+            "label": "+3"
+          },
+          {
+            "id": "choice10",
+            "label": "+4"
+          },
+          {
+            "id": "choice11",
+            "label": "+5"
+          },
+          {
+            "id": "choice12",
+            "label": "+6"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 2,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "spread",
@@ -60,13 +117,68 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "on"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "on",
+            "label": "on"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     }
   ],
   "presets": {},
-  "resources": {}
+  "resources": {},
+  "savedOrder": {
+    "parameters": [
+      [
+        "strum",
+        false,
+        []
+      ],
+      [
+        "direction",
+        false,
+        [
+          "up",
+          "down",
+          "alternate",
+          "random"
+        ]
+      ],
+      [
+        "voicing",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9",
+          "choice10",
+          "choice11",
+          "choice12"
+        ]
+      ],
+      [
+        "spread",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ]
+    ],
+    "shift": []
+  }
 }

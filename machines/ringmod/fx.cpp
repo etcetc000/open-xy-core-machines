@@ -1,3 +1,4 @@
+#include <opxy_generated/ringmod/parameters.hpp>
 #include "core.h"
 
 namespace ringmod {
@@ -32,9 +33,6 @@ constexpr opxy::i32 kLowCut[] = {
     16992, 18237, 19502, 20785, 22086, 23408, 24750, 26114, 27504, 28922, 30371,
 };
 
-opxy::u32 nonnegative(opxy::i32 value) {
-    return value < 0 ? 0u : static_cast<opxy::u32>(value);
-}
 
 // Convex interpolation with a Q15 weight and exact endpoints. Unsigned
 // distance spans the full Q31 range; split products fit in 32 bits.
@@ -135,9 +133,9 @@ void initialize(State& state) {
 }
 
 void process(State& state, opxy::Channel left, opxy::Channel right, opxy::Parameters parameters) {
-    const opxy::u32 frequency = nonnegative(parameters[0]) >> 16;
-    const opxy::i32 shape = static_cast<opxy::i32>(nonnegative(parameters[1]) >> 16);
-    const opxy::u32 cut = nonnegative(parameters[2]) >> 16;
+    const opxy::u32 frequency = params::Values(parameters).frequency().toQ31() >> 16;
+    const opxy::i32 shape = static_cast<opxy::i32>(params::Values(parameters).shape().toQ31() >> 16);
+    const opxy::u32 cut = params::Values(parameters).lowCut().toQ31() >> 16;
     const opxy::u32 f = frequency >> 9, c = cut >> 10;
     const opxy::i32 increment =
         frequency == 32767 ? kFrequency[64]

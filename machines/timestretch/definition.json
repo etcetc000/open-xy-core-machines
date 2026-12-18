@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "timestretch",
   "name": "Timestretch",
   "parameters": [
@@ -12,7 +12,11 @@
         "minimum": -12,
         "maximum": 12
       },
-      "display": "semitones"
+      "slot": 0,
+      "unit": "semitones",
+      "caption": "valueWithUnit",
+      "precision": 1,
+      "sign": "always"
     },
     {
       "id": "start",
@@ -23,7 +27,10 @@
         "minimum": -1,
         "maximum": 1
       },
-      "display": "bipolar"
+      "slot": 1,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "sign": "always"
     },
     {
       "id": "end",
@@ -34,7 +41,10 @@
         "minimum": -1,
         "maximum": 1
       },
-      "display": "bipolar"
+      "slot": 2,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "sign": "always"
     },
     {
       "id": "play",
@@ -43,12 +53,23 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "loop",
-          "pad",
-          "play"
+          {
+            "id": "loop",
+            "label": "loop"
+          },
+          {
+            "id": "pad",
+            "label": "pad"
+          },
+          {
+            "id": "play",
+            "label": "play"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "reverse",
@@ -57,12 +78,23 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "off",
-          "pad",
-          "on"
+          {
+            "id": "off",
+            "label": "off"
+          },
+          {
+            "id": "pad",
+            "label": "pad"
+          },
+          {
+            "id": "on",
+            "label": "on"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "tempo",
@@ -73,7 +105,10 @@
         "minimum": -1,
         "maximum": 1
       },
-      "display": "bipolar"
+      "slot": 5,
+      "unit": "percent",
+      "caption": "valueWithUnit",
+      "sign": "always"
     },
     {
       "id": "mode",
@@ -82,12 +117,23 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "repitch",
-          "pad",
-          "timestretch"
+          {
+            "id": "repitch",
+            "label": "repitch"
+          },
+          {
+            "id": "pad",
+            "label": "pad"
+          },
+          {
+            "id": "timestretch",
+            "label": "timestretch"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 6,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "volume",
@@ -98,7 +144,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {},
@@ -110,5 +158,62 @@
     "drumControls": 1,
     "sliceTiming": 1,
     "stereoOutput": 1
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "pitch",
+        false,
+        []
+      ],
+      [
+        "start",
+        false,
+        []
+      ],
+      [
+        "end",
+        false,
+        []
+      ],
+      [
+        "play",
+        false,
+        [
+          "loop",
+          "pad",
+          "play"
+        ]
+      ],
+      [
+        "reverse",
+        false,
+        [
+          "off",
+          "pad",
+          "on"
+        ]
+      ],
+      [
+        "tempo",
+        false,
+        []
+      ],
+      [
+        "mode",
+        false,
+        [
+          "repitch",
+          "pad",
+          "timestretch"
+        ]
+      ],
+      [
+        "volume",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

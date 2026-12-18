@@ -1,3 +1,4 @@
+#include <opxy_generated/karplus/parameters.hpp>
 #include "core.h"
 #include "native/lay.hpp"
 #include "native/ring.hpp"
@@ -205,9 +206,10 @@ inline void destroy(Voice&, Shared&, u32) {}
 // Controls: Bright, Pick, Damp, Spread.
 inline void render(Voice& voice, Shared&, u32, opxy::Output output, opxy::Parameters parameters,
                    opxy::Pitch pitch) {
+    const auto word = [parameters](params::Id id) { return parameters[static_cast<unsigned>(id)]; };
     if (voice.excited < 2) {
         if (!voice.excited) {
-            begin(voice, period_q8(pitch[0]), parameters[0], along(kPickPositions, parameters[1]));
+            begin(voice, period_q8(pitch[0]), word(params::Id::Bright), along(kPickPositions, word(params::Id::Pick)));
             voice.excited = 1;
         }
         if (lay(voice)) {
@@ -218,23 +220,23 @@ inline void render(Voice& voice, Shared&, u32, opxy::Output output, opxy::Parame
         for (unsigned i = 0; i < opxy::block_frames; ++i) output[i] = 0;
         return;
     }
-    if (pitch[0] != voice.increment || parameters[1] != voice.controls[0] ||
-        parameters[2] != voice.controls[1] || parameters[3] != voice.controls[2] || !voice.increment) {
+    if (pitch[0] != voice.increment || word(params::Id::Pick) != voice.controls[0] ||
+        word(params::Id::Damp) != voice.controls[1] || word(params::Id::Spread) != voice.controls[2] || !voice.increment) {
         voice.increment = pitch[0];
-        voice.controls[0] = parameters[1];
-        voice.controls[1] = parameters[2];
-        voice.controls[2] = parameters[3];
+        voice.controls[0] = word(params::Id::Pick);
+        voice.controls[1] = word(params::Id::Damp);
+        voice.controls[2] = word(params::Id::Spread);
         const u32 period = period_q8(pitch[0]);
-        const u32 position = along(kPickPositions, parameters[1]);
-        voice.level = static_cast<i32>(along(kPickupLevels, parameters[1]));
+        const u32 position = along(kPickPositions, word(params::Id::Pick));
+        voice.level = static_cast<i32>(along(kPickupLevels, word(params::Id::Pick)));
         // Damp: from 1% treble loss per pass (a glassy ring) to a two-point
         // average (a dull, felt-muted string). The filter delays the loop by up
         // to half a sample, which the delay line gives back to keep the string
         // in tune.
-        voice.damp = weight(parameters[2], 655, 32768);
+        voice.damp = weight(word(params::Id::Damp), 655, 32768);
         const u32 tuned = period - static_cast<u32>(voice.damp >> 8);
         // Spread: the second string up to about 25 cents flat (1.45%, Q16 950).
-        const u32 apart = static_cast<u32>(weight(parameters[3], 0, 950));
+        const u32 apart = static_cast<u32>(weight(word(params::Id::Spread), 0, 950));
         u32 second = tuned + ((tuned >> 6) * apart >> 10);
         if (second > (kLength - 4) << 8) second = (kLength - 4) << 8;
         voice.taps[0] = tap(tuned, position);
