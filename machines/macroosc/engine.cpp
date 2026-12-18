@@ -1,6 +1,7 @@
 // Authored Macro Osc sound around the vendored Braids DSP. The SDK supplies
 // storage, per-sample pitch increments and the firmware adapters; the vendored
 // DSP stays independently pinned.
+#include <opxy_generated/macroosc/parameters.hpp>
 #include "core.h"
 #include "fm.h"
 #include "lofi.h"
@@ -201,11 +202,12 @@ inline int32_t Drift(Voice& voice, uint32_t amount) {
 void render(Voice& voice, Shared& state, opxy::u32 owner, opxy::Output out,
             opxy::Parameters parameters, opxy::Pitch pitch_increments) {
   MacroOscillator* osc = &voice.osc;
-  MacroOscillatorShape shape = ShapeFromParameter(parameters[0]);
-  const uint32_t raw_depth = Unipolar15(parameters[4]);
+  const auto word = [parameters](params::Id id) { return parameters[static_cast<unsigned>(id)]; };
+  MacroOscillatorShape shape = ShapeFromParameter(word(params::Id::ModelControl));
+  const uint32_t raw_depth = Unipolar15(word(params::Id::FmDepth));
   const uint32_t divisor = DepthDivisor(shape);
   const uint32_t depth = raw_depth == 0 || divisor == 1 ? raw_depth : raw_depth / divisor;
-  osc->set_parameters(Unipolar15(parameters[1]), Unipolar15(parameters[2]));
+  osc->set_parameters(Unipolar15(word(params::Id::Timbre)), Unipolar15(word(params::Id::Color)));
 
   bool changed = shape != osc->shape();
   bool struck_pluck = false;
@@ -238,9 +240,9 @@ void render(Voice& voice, Shared& state, opxy::u32 owner, opxy::Output out,
 
   osc->set_delay_lines(state.delays.get(owner, voice.delay_slot));
   stmlib::Random::Seed(voice.rng_state);
-  const int16_t mask = BitMask(BitsFromParameter(parameters[5]));
-  const uint32_t step = RateStepQ16(parameters[6]);
-  const int32_t drift = Drift(voice, Unipolar15(parameters[7]));
+  const int16_t mask = BitMask(BitsFromParameter(word(params::Id::Bits)));
+  const uint32_t step = RateStepQ16(word(params::Id::Rate));
+  const int32_t drift = Drift(voice, Unipolar15(word(params::Id::Drift)));
   // The whole block renders before Bits and Rate reduce it in one pass: that
   // pass is sequential, so its result is the same as reducing each call's part.
   int16_t block[kBlockSize];
@@ -261,7 +263,7 @@ void render(Voice& voice, Shared& state, opxy::u32 owner, opxy::Output out,
   } else {
     // Linear FM: at full depth the carrier frequency swings between zero and
     // twice the note. Increments stay below half the sample rate (2^31).
-    const uint32_t ratio = RatioQ16FromParameter(parameters[3]);
+    const uint32_t ratio = RatioQ16FromParameter(word(params::Id::FmRatio));
     const size_t chunk = PerCallState(shape) ? kMaxChunk : kFmChunk;
     // The modulator's step depends only on the note's increment, which most
     // blocks hold constant: recompute it only when the increment changes.

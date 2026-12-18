@@ -1,4 +1,5 @@
 #pragma once
+#include <opxy_generated/macroosc/parameters.hpp>
 #include <opxy/draw.hpp>
 
 namespace macroosc {
@@ -12,7 +13,6 @@ const unsigned kCharacters = 4, kLayers = 4, kDialNode = 224, kBarNode = 228, kB
 const unsigned kTitleText = 0, kValueText = 4, kGreyTitleText = 8, kGreyValueText = 12;
 // Each dial's pivot in the artwork (Q10 pixels): Timbre, Color, FM Ratio, FM Depth.
 const opxy::i32 kDialX[4] = {106015, 242207, 379423, 379423}, kDialY[4] = {176 << 10, 176 << 10, 176 << 10, 78 << 10};
-using Frame = opxy::draw::Frame<0, 0, 236, 16, 8>;
 struct DisplayState {
   opxy::u32 model;  // The model shown, plus one; 0 before the first frame.
   opxy::u32 page;   // The page being edited, plus one; 0 before the first frame.

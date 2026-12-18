@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "ringmod",
   "name": "Ring Mod",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0.25,
         "maximum": 4096
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "shape",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "low_cut",
@@ -34,7 +38,9 @@
         "maximum": 10000,
         "exponent": 2
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "dry",
@@ -45,9 +51,36 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {},
-  "resources": {}
+  "resources": {},
+  "savedOrder": {
+    "parameters": [
+      [
+        "frequency",
+        false,
+        []
+      ],
+      [
+        "shape",
+        false,
+        []
+      ],
+      [
+        "low_cut",
+        false,
+        []
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
 }

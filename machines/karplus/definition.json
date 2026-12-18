@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "karplus",
   "name": "Karplus",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "pick",
@@ -23,7 +25,9 @@
         "minimum": 0.05,
         "maximum": 0.5
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "damp",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "spread",
@@ -45,7 +51,9 @@
         "minimum": 0,
         "maximum": 25
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -89,5 +97,30 @@
       "texts": 0,
       "palette": 4
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "bright",
+        false,
+        []
+      ],
+      [
+        "pick",
+        false,
+        []
+      ],
+      [
+        "damp",
+        false,
+        []
+      ],
+      [
+        "spread",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

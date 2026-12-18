@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "pingpong",
   "name": "Ping Pong",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "division"
+      "slot": 0,
+      "unit": "none",
+      "caption": "division"
     },
     {
       "id": "fine",
@@ -23,7 +25,9 @@
         "minimum": -50,
         "maximum": 50
       },
-      "display": "duration"
+      "slot": 1,
+      "unit": "ms",
+      "caption": "valueWithUnit"
     },
     {
       "id": "feedback",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 0.95
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "dry",
@@ -45,12 +51,39 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {},
   "resources": {
     "bufferBytes": 352800,
     "transport": 1
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "size",
+        false,
+        []
+      ],
+      [
+        "fine",
+        false,
+        []
+      ],
+      [
+        "feedback",
+        false,
+        []
+      ],
+      [
+        "dry",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }
