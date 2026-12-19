@@ -1,5 +1,5 @@
 #include "chunk_math.hpp"
-#include <opxy/math/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace macroosc { namespace chunk_math {
 // Keep this out of the oscillator translation units: inlining the branches

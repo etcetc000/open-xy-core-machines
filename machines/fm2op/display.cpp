@@ -1,5 +1,5 @@
 #include "display.h"
-#include <opxy/math/q31.hpp>
+#include <opxy/math/Q31.hpp>
 #include "orbit.hpp"
 
 namespace fm2op {

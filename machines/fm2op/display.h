@@ -1,6 +1,6 @@
 #pragma once
 #include <opxy_generated/fm2op/parameters.hpp>
-#include <opxy/ui/drawing.hpp>
+#include <opxy/ui/Drawing.hpp>
 
 namespace fm2op {
 // Two outlines, 24 pulse rings and two outline shadows; no text; 16 palette entries.

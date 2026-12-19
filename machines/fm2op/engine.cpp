@@ -1,6 +1,6 @@
 #include <opxy_generated/fm2op/parameters.hpp>
 #include "core.h"
-#include <opxy/math/q31.hpp>
+#include <opxy/math/Q31.hpp>
 #include "tables.h"
 
 namespace fm2op {

@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/math/divide.hpp>
-#include <opxy/math/q31.hpp>
+#include <opxy/math/Divide.hpp>
+#include <opxy/math/Q31.hpp>
 #include <stdint.h>
 #include "division_table.hpp"
 

@@ -1,7 +1,7 @@
 #include "optimized/packed_tables.hpp"
 #include "optimized/packed_tables.cpp"
 #include "vendor/braids/resources.cc"
-#include <opxy/math/q31.hpp>
+#include <opxy/math/Q31.hpp>
 #include <cstdio>
 
 static int32_t floor_shift(int64_t value, unsigned bits) {

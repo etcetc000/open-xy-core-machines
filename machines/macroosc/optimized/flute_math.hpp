@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-#include <opxy/math/q31.hpp>
+#include <opxy/math/Q31.hpp>
 namespace macroosc {
 // Bore samples are signed bytes scaled by512: [-65536,65024]. The stable
 // body filter stays within [-65536,65536], with coefficients30..2867.

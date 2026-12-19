@@ -1,5 +1,5 @@
 #include <opxy_generated/chords/parameters.hpp>
-#include <opxy/player/player.hpp>
+#include <opxy/player/Player.hpp>
 
 // Chord player. On the OP-XY's two-octave F-to-E keyboard, the lower octave
 // holds chord modifiers and the upper octave plays chord roots. Modifiers never

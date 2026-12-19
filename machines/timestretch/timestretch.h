@@ -1,7 +1,7 @@
 #pragma once
 #include <opxy/sampling/SampleView.hpp>
 #include <opxy/time/Transport.hpp>
-#include <opxy/sample_engine/sample_engine.hpp>
+#include <opxy/sample_engine/SampleEngine.hpp>
 #include "stretch.h"
 #include "pitch.h"
 

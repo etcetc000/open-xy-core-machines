@@ -2,7 +2,7 @@
 // Capicola derivative-crossing analysis, prepared outside the audio callback.
 #pragma once
 #include <opxy/sampling/SampleView.hpp>
-#include <opxy/sampling/analysis.hpp>
+#include <opxy/sampling/Analysis.hpp>
 
 namespace timestretch { namespace sample_analysis {
 using opxy::u32;

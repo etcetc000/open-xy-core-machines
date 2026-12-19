@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-#include <opxy/sampling/kernel.hpp>
+#include <opxy/sampling/Kernel.hpp>
 #include "timestretch.h"
 #include "controls.h"
 

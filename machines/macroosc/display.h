@@ -1,6 +1,6 @@
 #pragma once
 #include <opxy_generated/macroosc/parameters.hpp>
-#include <opxy/ui/drawing.hpp>
+#include <opxy/ui/Drawing.hpp>
 
 namespace macroosc {
 // Four 14-segment characters drawn four times (the segments, then three glow
