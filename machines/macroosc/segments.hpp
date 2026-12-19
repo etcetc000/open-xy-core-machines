@@ -1,6 +1,6 @@
 // Macro Osc's 14-segment characters, drawn with ordinary drawing nodes.
 #pragma once
-#include <opxy/draw.hpp>
+#include <opxy/ui/drawing.hpp>
 
 namespace macroosc {
 // A character is 14 nodes in the order a b c d e f g h j k l m n p. A mask lights
@@ -15,6 +15,6 @@ inline void paint_segments(F& frame, unsigned first, const unsigned* masks, unsi
   for (unsigned c = 0; c < characters; ++c)
     for (unsigned s = 0; s < kSegments; ++s)
       opxy::draw::place(frame, first + c * kSegments + s, 0, 0, opxy::draw::unit,
-                        masks[c] << s & 0x8000 ? lit : unlit, opxy::draw::fill_and_stroke);
+                        masks[c] << s & 0x8000 ? lit : unlit, opxy::draw::Paint::fill_and_stroke);
 }
 }  // namespace macroosc

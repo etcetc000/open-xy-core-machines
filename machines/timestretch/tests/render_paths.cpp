@@ -44,7 +44,7 @@ static void prepare(Prepared& p, u32 frames, u32 channels) {
     timestretch::Preparation job{};
     require(timestretch::prepare_begin(job, p.view, p.words.data(), u32(p.words.size())), "prepare begin");
     u32 cursor = 0;
-    while (timestretch::prepare_step(job, 4096, cursor) == prepare_running) {}
+    while (timestretch::prepare_step(job, 4096, cursor) == opxy::PrepareStatus::prepare_running) {}
     require(timestretch::prepared(job, p.analysis), "prepared analysis");
 }
 // gain_rendered's definition: sign(s) * floor(|s| * level / 4096), saturated.

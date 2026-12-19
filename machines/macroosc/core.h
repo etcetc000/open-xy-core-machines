@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/audio.hpp>
+#include <opxy/hardware/audio_format.hpp>
 #include "braids/macro_oscillator.h"
 #include "optimized/delay_pool.hpp"
 

@@ -1,5 +1,5 @@
 #include <opxy_generated/chords/parameters.hpp>
-#include <opxy/player.hpp>
+#include <opxy/player/player.hpp>
 
 // Chord player. On the OP-XY's two-octave F-to-E keyboard, the lower octave
 // holds chord modifiers and the upper octave plays chord roots. Modifiers never
@@ -291,7 +291,7 @@ bool update(State& state, const Controls& controls, opxy::player::Update& change
         next.type = state.last;
         next.extensions = state.last ? effective_extensions(state.extensions) : 0;
         change.root = root.note - 1;
-        change.mode = opxy::player::Replace;
+        change.mode = opxy::player::UpdateMode::Replace;
         make_plan(state, controls, next, change.plan);
         // As with an empty root retrigger, retain the last audible voicing if
         // every requested tone falls outside MIDI. A later valid turn retries.

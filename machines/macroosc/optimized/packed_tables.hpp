@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-#include <opxy/q31.hpp>
+#include <opxy/math/q31.hpp>
 
 namespace macroosc {
 // Unsigned bases with signed slopes. The original unsigned product's wrap
