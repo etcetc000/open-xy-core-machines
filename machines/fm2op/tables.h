@@ -1,7 +1,7 @@
 // Sound lookup tables: ratio anchors (Q5.26) and an interpolated sine.
 // Included by engine.cpp only.
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 static const opxy::i32 FM2_SMOOTH = 6078353;                // per-block control smoothing, about 0.0028 in Q31
 static const opxy::i32 FM2_AMOUNT_SCALE = 683565276;        // 1/pi in Q31: full Amount is one radian of index
 static const opxy::i32 FM2_FEEDBACK_SCALE = 512673957;      // 0.75/pi in Q31

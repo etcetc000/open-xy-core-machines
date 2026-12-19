@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc {
 // All 1536 integer pitches in the top octave, including the original

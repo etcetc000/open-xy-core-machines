@@ -11,7 +11,7 @@
 // whose last owner left a valid mark is not cleared below the use's words; the
 // mark goes to the caller, which clears the marked parts itself.
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc {
 // One model's use of a slot: the leading words it may write, and the leading

@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/native.hpp>
-#include <opxy/types.hpp>
+#include <opxy/system/native.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc { namespace native {
 using namespace opxy;

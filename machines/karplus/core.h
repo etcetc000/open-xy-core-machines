@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/audio.hpp>
+#include <opxy/hardware/audio_format.hpp>
 
 namespace karplus {
 // A delay line holds one period of a string: 2048 samples reach about 21.5 Hz

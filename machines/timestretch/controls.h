@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
 #include <opxy_generated/timestretch/parameters.hpp>
-#include <opxy/sample_engine.hpp>
+#include <opxy/sample_engine/sample_engine.hpp>
 #include "assignment.h"
 
 namespace timestretch {

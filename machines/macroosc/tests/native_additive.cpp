@@ -4,7 +4,7 @@
 // The routines (native/*.s) were matched against these references sample for sample on
 // the BF707 functional simulator; a host build, as here, runs the references.
 #include "native/additive.hpp"
-#include <opxy/q31.hpp>
+#include <opxy/math/q31.hpp>
 using namespace opxy;
 static u32 r = 7;
 static u32 next() { r = r * 1664525u + 1013904223u; return r ^ (r >> 13); }

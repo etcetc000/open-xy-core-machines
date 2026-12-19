@@ -52,7 +52,7 @@ void live_modifiers() {
     r.on(C,77); notes(r.plan,{72},77);
     r.on(Major); require(r.plan.count==0);
     require(chords::update(r.state,r.controls,u));
-    require(u.root==C && u.mode==Replace); notes(u.plan,{72,76,79},77);
+    require(u.root==C && u.mode==UpdateMode::Replace); notes(u.plan,{72,76,79},77);
     for(u32 i=0;i<u.plan.count;++i) require(u.plan.tones[i].delay==i*63);
     require(!chords::update(r.state,r.controls,u));
     r.on(Minor);
@@ -258,7 +258,7 @@ void held_controls_retrigger_chords() {
     require(!chords::update(r.state,r.controls,u)); // strum alone does not retrigger
     r.controls.value[2]=static_cast<i32>((0x7fffffffu/13)*7+0x7fffffffu/26);
     require(chords::update(r.state,r.controls,u));
-    require(u.root==C && u.mode==Replace); notes(u.plan,{75,79,82,84},77);
+    require(u.root==C && u.mode==UpdateMode::Replace); notes(u.plan,{75,79,82,84},77);
     for(u32 i=0;i<u.plan.count;++i) require(u.plan.tones[i].delay==i*63);
     require(chords::update(r.state,r.controls,u));
     require(u.root==C+2); notes(u.plan,{77,81,84,86},83);
