@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc {
 // The caller handles zero. Shifting a nonzero unsigned word right once makes

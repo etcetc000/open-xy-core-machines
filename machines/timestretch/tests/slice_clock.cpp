@@ -23,7 +23,7 @@ int main() {
             timestretch::Preparation job{};
             require(timestretch::prepare_begin(job, sample, storage.data(), u32(storage.size())), "prepare begin");
             u32 cursor = 0;
-            while (timestretch::prepare_step(job, 4096, cursor) == prepare_running) {}
+            while (timestretch::prepare_step(job, 4096, cursor) == opxy::PrepareStatus::prepare_running) {}
             SampleAnalysis analysis{};
             require(timestretch::prepared(job, analysis), "prepared analysis");
             for (u32 source_bpm : {0u, 990u, 1200u})

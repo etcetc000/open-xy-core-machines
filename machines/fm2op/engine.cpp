@@ -1,5 +1,6 @@
+#include <opxy_generated/fm2op/parameters.hpp>
 #include "core.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 #include "tables.h"
 
 namespace fm2op {
@@ -13,7 +14,6 @@ using opxy::q31::half;
 // in definition.json is this level.
 const i32 FM2_OUTPUT_LEVEL = 0x10000000;
 
-inline i32 nonnegative(i32 value) { return value < 0 ? 0 : value; }
 
 inline i32 sine(u32 phase) {
     const u32 index = phase >> 22;
@@ -26,15 +26,15 @@ struct Targets {
     i32 ratio, amount, feedback, decay;
     explicit Targets(const i32* parameters) {
         const u32 position = static_cast<u32>(
-            multiply(nonnegative(parameters[0]), FM2_RATIO_POSITION_SCALE));
+            multiply(params::Values(parameters).ratio().toQ31(), FM2_RATIO_POSITION_SCALE));
         const u32 index = position >> 26;
         ratio = fm2op_ratios[index] + multiply(fm2op_ratios[index + 1] - fm2op_ratios[index],
             static_cast<i32>((position & 0x3ffffffu) << 5));
-        const i32 a = nonnegative(parameters[1]);
-        const i32 f = nonnegative(parameters[2]);
+        const i32 a = params::Values(parameters).amount().toQ31();
+        const i32 f = params::Values(parameters).feedback().toQ31();
         amount = multiply(multiply(a, a), FM2_AMOUNT_SCALE);
         feedback = multiply(multiply(f, f), FM2_FEEDBACK_SCALE);
-        const u32 d = static_cast<u32>(nonnegative(parameters[3]));
+        const u32 d = static_cast<u32>(params::Values(parameters).decay().toQ31());
         const u32 di = d >> 23;
         decay = fm2op_decay[di] + multiply(fm2op_decay[di + 1] - fm2op_decay[di],
             static_cast<i32>((d & 0x7fffffu) << 8));

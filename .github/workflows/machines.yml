@@ -12,8 +12,6 @@ on:
 permissions:
   contents: read
 env:
-  # The Open-XY SDK this repository is checked against: its default branch,
-  # which builds every "sdk" version these machines declare.
   OPEN_XY_REPOSITORY: etcetc000/open-xy
   OPEN_XY_REF: staging
 jobs:

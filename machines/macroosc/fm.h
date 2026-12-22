@@ -1,6 +1,6 @@
 // Continuous FM ratio, interpolating definition.json's harmonic anchors.
 #pragma once
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 namespace macroosc {
 static const unsigned char kRatioHalves[] = {1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16};
 const unsigned kRatios = sizeof(kRatioHalves) / sizeof(kRatioHalves[0]);

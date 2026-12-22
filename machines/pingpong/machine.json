@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.5",
+  "sdk": "^2.0",
   "kind": "effect",
   "description": "A ping-pong delay: repeats bounce left and right, each quieter and darker, up to a second apart.",
   "dryParameter": "dry"

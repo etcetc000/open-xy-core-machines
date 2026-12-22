@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc {
 // Fold a nonpositive table-relative pitch into its top octave. Both vendor

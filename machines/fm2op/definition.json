@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "fm2op",
   "name": "2op FM",
   "parameters": [
@@ -22,7 +22,10 @@
           16
         ]
       },
-      "display": "ratio"
+      "slot": 0,
+      "unit": "ratio",
+      "caption": "valueWithUnit",
+      "precision": 1
     },
     {
       "id": "amount",
@@ -33,7 +36,9 @@
         "maximum": 8,
         "exponent": 2
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "feedback",
@@ -44,7 +49,9 @@
         "maximum": 1.5,
         "exponent": 2
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "decay",
@@ -55,7 +62,9 @@
         "minimum": 20,
         "maximum": 4000
       },
-      "display": "duration"
+      "slot": 3,
+      "unit": "ms",
+      "caption": "valueWithUnit"
     }
   ],
   "presets": {
@@ -99,5 +108,30 @@
       "texts": 0,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "ratio",
+        false,
+        []
+      ],
+      [
+        "amount",
+        false,
+        []
+      ],
+      [
+        "feedback",
+        false,
+        []
+      ],
+      [
+        "decay",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

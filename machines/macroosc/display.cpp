@@ -21,8 +21,6 @@ const unsigned kModelSlot = 0, kTimbreSlot = 1, kColorSlot = 2, kRatioSlot = 3, 
                kRateSlot = 6, kDriftSlot = 7;
 const unsigned kPages[2][4] = {{kModelSlot, kTimbreSlot, kColorSlot, kRatioSlot},
                                {kBitsSlot, kRateSlot, kDriftSlot, kDepthSlot}};
-// Each slot's title as the stock header writes it, in lower case.
-const char* const kTitles[8] = {"model", "timbre", "color", "fm ratio", "fm depth", "bits", "rate", "drift"};
 // Positions, Q10 pixels, on the stock header's columns: titles at each column's
 // left, values 65 pixels in. Each row's top with its page edited and with the
 // other page edited: page 1 stays at the top, and page 2 sits under page 1's
@@ -83,8 +81,8 @@ inline void rate(char* out, unsigned capacity, unsigned step) {
   opxy::draw::copy(out, capacity, text);
 }
 // A slot's value as the header rows show it.
-inline void caption(char* out, unsigned capacity, unsigned slot, const opxy::draw::Input& input, unsigned model) {
-  const opxy::i32 value = input.slots[slot];
+inline void caption(char* out, unsigned capacity, unsigned slot, const opxy::SynthScreenInput& input, unsigned model) {
+  const opxy::i32 value = input.slots()[slot];
   switch (slot) {
     case kModelSlot: opxy::draw::copy(out, capacity, models[model].code); break;
     case kRatioSlot: ratio(out, capacity, RatioQ16FromParameter(value)); break;
@@ -105,8 +103,8 @@ inline void display_reset(DisplayState& state) {
   state.since = kSettle;
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
-  const opxy::i32 model = input.slots[kModelSlot];
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
+  const opxy::i32 model = input.slots()[kModelSlot];
   unsigned index = model < 0 ? 0 : ((static_cast<unsigned>(model) >> 16) * kModels) >> 15;
   // The characters change only with the model; the renderers skip unchanged
   // nodes. The layers are the segments (palette 0 and 1), then each glow layer
@@ -118,14 +116,14 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
     state.model = index + 1;
   }
   // The page being edited: page 2 once the first position shows an alternate.
-  const unsigned page = input.shown[0] >= 4 ? 1 : 0;
-  if (state.page && state.track == input.track && state.page != page + 1 && !input.reduced_motion)
+  const unsigned page = input.shown(0) >= 4 ? 1 : 0;
+  if (state.page && state.track == input.track().firmwareIndex() && state.page != page + 1 && !input.reducedMotion())
     state.since = 0;
   else if (state.since < kSettle)
-    state.since += opxy::draw::clamp(input.elapsed, 0, kSettle);
-  if (input.reduced_motion || state.since > kSettle) state.since = kSettle;
+    state.since += opxy::draw::clamp(input.elapsed(), 0, kSettle);
+  if (input.reducedMotion() || state.since > kSettle) state.since = kSettle;
   state.page = page + 1;
-  state.track = input.track;
+  state.track = input.track().firmwareIndex();
   const unsigned left = state.since >= kSettle ? 0 : HalvingQ16(static_cast<unsigned>(state.since) * kOctavesPerQ10);
   // The edited page's row grows from grey and the other's shrinks, each in
   // place, and the bar moves between them. The bright text draws the row the
@@ -134,10 +132,10 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
   const opxy::i32 edited = kEditedTop[page], was = kGreyTop[page], grey = kGreyTop[other], from = kEditedTop[other];
   for (unsigned i = 0; i < kBarSteps; ++i)
     opxy::draw::place(frame, kBarNode + i, i * kBarStep, between(edited, from, left), opxy::draw::unit, 0,
-                      opxy::draw::keep);
+                      opxy::draw::Paint::keep);
   // The stock header's values too: covered on the device, shown by previews
   // that draw the stock header over the artwork.
-  for (unsigned i = 0; i < 4; ++i) caption(frame.header[i], sizeof(frame.header[i]), input.shown[i], input, index);
+  for (unsigned i = 0; i < 4; ++i) caption(frame.header[i], sizeof(frame.header[i]), input.shown(i), input, index);
   for (unsigned row = 0; row < 2; ++row) {
     const bool growing = row == page;
     const opxy::i32 title_y = growing ? between(edited + kTitleY, was + kGreyY, left)
@@ -155,7 +153,11 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
       const unsigned slot = kPages[row][i];
       char value[opxy::draw::header_capacity];
       caption(value, sizeof(value), slot, input, index);
-      opxy::draw::text(frame, titles + i, x + kTitleX, title_y, opxy::draw::unit, kTitles[slot]);
+      char title[opxy::draw::text_capacity];
+      opxy::draw::copy(title, sizeof(title), params::kTable[slot].label);
+      for (char* ch = title; *ch; ++ch)
+        if (*ch >= 'A' && *ch <= 'Z') *ch += 'a' - 'A';
+      opxy::draw::text(frame, titles + i, x + kTitleX, title_y, opxy::draw::unit, title);
       opxy::draw::text(frame, values + i, x + kValueX, value_y, scale, value);
     }
   }
@@ -164,8 +166,8 @@ inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& 
   // Ratio below, stepping between ratios, and FM Depth above.
   const unsigned slots[4] = {kTimbreSlot, kColorSlot, kRatioSlot, kDepthSlot};
   for (unsigned i = 0; i < 4; ++i) {
-    opxy::draw::place(frame, kDialNode + i, kDialX[i], kDialY[i], opxy::draw::unit, 0, opxy::draw::keep);
-    opxy::draw::turn(frame, kDialNode + i, opxy::draw::sweep(input.slots[slots[i]], kSweep));
+    opxy::draw::place(frame, kDialNode + i, kDialX[i], kDialY[i], opxy::draw::unit, 0, opxy::draw::Paint::keep);
+    opxy::draw::turn(frame, kDialNode + i, opxy::draw::sweep(input.slots()[slots[i]], kSweep));
   }
 }
 }  // namespace macroosc

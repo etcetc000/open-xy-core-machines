@@ -133,7 +133,7 @@ static void sweep(const std::vector<i16>& pcm, u32 frames, unsigned count) {
     Preparation job{};
     require(prepare_begin(job, view, words.data(), u32(words.size())), "prepare begin");
     u32 at = 0;
-    while (prepare_step(job, 4096, at) == prepare_running) {}
+    while (prepare_step(job, 4096, at) == opxy::PrepareStatus::prepare_running) {}
     SampleAnalysis analysis{};
     require(prepared(job, analysis), "prepared analysis");
     stretch::Analysis left_view{}, right_view{};

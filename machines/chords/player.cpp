@@ -1,4 +1,5 @@
-#include <opxy/player.hpp>
+#include <opxy_generated/chords/parameters.hpp>
+#include <opxy/player/Player.hpp>
 
 // Chord player. On the OP-XY's two-octave F-to-E keyboard, the lower octave
 // holds chord modifiers and the upper octave plays chord roots. Modifiers never
@@ -67,7 +68,8 @@ int modifier_key(u32 note, u32 lowest_key) {
     return note >= lowest_key && note < lowest_key + 12 ? static_cast<int>(note - lowest_key) : -1;
 }
 
-u32 steps(i32 value, u32 count) {  // Q31 0..1 -> 0..count-1, count <= 65536
+u32 steps(const Controls& controls, params::Id id, u32 count) {  // Q31 0..1 -> 0..count-1, count <= 65536
+    const i32 value = controls.value[static_cast<unsigned>(id)];
     const u32 v = value < 0 ? 0u : static_cast<u32>(value) >> 16;
     const u32 step = (v * count) >> 15;
     return step < count ? step : count - 1;
@@ -200,15 +202,15 @@ void make_plan(State& state, const Controls& controls, const Root& root, Plan& p
             if (root.extensions & (1u << i)) add(notes, count, static_cast<i32>(note + kExtensions[i]));
     }
     sort(notes, count);
-    voice(notes, count, static_cast<i32>(steps(controls.value[2], 2 * kVoicingSteps + 1)) - kVoicingSteps);
+    voice(notes, count, static_cast<i32>(steps(controls, params::Id::Voicing, 2 * kVoicingSteps + 1)) - kVoicingSteps);
     // Spread opens the voicing: every second note rises an octave.
-    if (steps(controls.value[3], 2)) {
+    if (steps(controls, params::Id::Spread, 2)) {
         for (u32 i = 1; i < count; i += 2) notes[i] += 12;
         sort(notes, count);
     }
 
     // Direction: up, down, alternating per chord, or a random rotation.
-    const u32 direction = steps(controls.value[1], 4);
+    const u32 direction = steps(controls, params::Id::Direction, 4);
     bool down = direction == 1;
     if (direction == 2) {
         down = state.descending != 0;
@@ -219,7 +221,7 @@ void make_plan(State& state, const Controls& controls, const Root& root, Plan& p
         state.seed = state.seed * 1664525u + 1013904223u;
         rotate = (state.seed >> 16) % count;
     }
-    const u32 strum = steps(controls.value[0], 64);
+    const u32 strum = steps(controls, params::Id::Strum, 64);
     for (u32 i = 0; i < count; ++i) {
         const u32 k = (i + rotate) % count;
         const i32 pitch = notes[down ? count - 1 - k : k];
@@ -261,8 +263,8 @@ bool press(State& state, const Controls& controls, u32 note, u32 velocity, Plan&
     if (!target) return true;  // eight roots are already held
     const Root next = {static_cast<u8>(note + 1), static_cast<u8>(velocity), state.last,
                       static_cast<u8>(state.last ? effective_extensions(state.extensions) : 0),
-                      static_cast<u8>(steps(controls.value[2], 2 * kVoicingSteps + 1)),
-                      static_cast<u8>(steps(controls.value[3], 2)), 0};
+                      static_cast<u8>(steps(controls, params::Id::Voicing, 2 * kVoicingSteps + 1)),
+                      static_cast<u8>(steps(controls, params::Id::Spread, 2)), 0};
     make_plan(state, controls, next, plan);
     // The SDK leaves a sounding root unchanged for an empty plan. Preserve
     // its ownership and captured name too; a fresh empty root owns no slot.
@@ -278,8 +280,8 @@ bool press(State& state, const Controls& controls, u32 note, u32 velocity, Plan&
 // root. The SDK drains at most eight replacements after input events and
 // before stock's next player step, restarting each strum.
 bool update(State& state, const Controls& controls, opxy::player::Update& change) {
-    const u8 voicing = static_cast<u8>(steps(controls.value[2], 2 * kVoicingSteps + 1));
-    const u8 spread = static_cast<u8>(steps(controls.value[3], 2));
+    const u8 voicing = static_cast<u8>(steps(controls, params::Id::Voicing, 2 * kVoicingSteps + 1));
+    const u8 spread = static_cast<u8>(steps(controls, params::Id::Spread, 2));
     for (auto& root : state.roots) {
         if (!root.note || (!root.modifiers_changed && root.voicing == voicing && root.spread == spread)) continue;
         root.voicing = voicing;
@@ -289,7 +291,7 @@ bool update(State& state, const Controls& controls, opxy::player::Update& change
         next.type = state.last;
         next.extensions = state.last ? effective_extensions(state.extensions) : 0;
         change.root = root.note - 1;
-        change.mode = opxy::player::Replace;
+        change.mode = opxy::player::UpdateMode::Replace;
         make_plan(state, controls, next, change.plan);
         // As with an empty root retrigger, retain the last audible voicing if
         // every requested tone falls outside MIDI. A later valid turn retries.
@@ -323,15 +325,15 @@ void display(const State& state, const Controls& controls, Display& display) {
     Text line = text(display.text);
     if (state.root) name(line, state.root - 1, state.display_type, state.display_extensions);
     Text strum = text(display.values[0]);
-    strum << static_cast<i32>(steps(controls.value[0], 64));
+    strum << static_cast<i32>(steps(controls, params::Id::Strum, 64));
     static const char* const directions[4] = {"up", "dn", "alt", "rnd"};
     Text direction = text(display.values[1]);
-    direction << directions[steps(controls.value[1], 4)];
-    const i32 voicing = static_cast<i32>(steps(controls.value[2], 2 * kVoicingSteps + 1)) - kVoicingSteps;
+    direction << directions[steps(controls, params::Id::Direction, 4)];
+    const i32 voicing = static_cast<i32>(steps(controls, params::Id::Voicing, 2 * kVoicingSteps + 1)) - kVoicingSteps;
     Text voice_text = text(display.values[2]);
     if (voicing > 0) voice_text << "+";
     voice_text << voicing;
     Text spread = text(display.values[3]);
-    spread << (steps(controls.value[3], 2) ? "on" : "off");
+    spread << (steps(controls, params::Id::Spread, 2) ? "on" : "off");
 }
 }

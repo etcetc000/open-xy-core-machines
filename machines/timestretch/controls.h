@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
-#include <opxy/sample_engine.hpp>
+#include <opxy_generated/timestretch/parameters.hpp>
+#include <opxy/sample_engine/SampleEngine.hpp>
 #include "assignment.h"
 
 namespace timestretch {
@@ -50,14 +51,14 @@ inline opxy::PadSettings encode_controls(const Controls& c) {
 }
 inline EffectiveControls effective_controls(opxy::PadSettings value, const opxy::i32* live) {
     Controls c = decode_controls(value);
-    const int cents = live_offset(live_parameter(live, 0), 1200);
-    c.once = live_mode(live_parameter(live, 3), c.once);
-    c.stretch = live_mode(live_parameter(live, 6), c.stretch);
+    const int cents = live_offset(live_parameter(live, static_cast<unsigned>(params::Id::Pitch)), 1200);
+    c.once = live_mode(live_parameter(live, static_cast<unsigned>(params::Id::Play)), c.once);
+    c.stretch = live_mode(live_parameter(live, static_cast<unsigned>(params::Id::Mode)), c.stretch);
     if (c.bpm_x10) {
-        const int bpm = int(c.bpm_x10) + live_offset(live_parameter(live, 5), 1400);
+        const int bpm = int(c.bpm_x10) + live_offset(live_parameter(live, static_cast<unsigned>(params::Id::Tempo)), 1400);
         c.bpm_x10 = bpm < 200 ? 200 : bpm > 3000 ? 3000 : opxy::u32(bpm);
     } else {
-        const int length = int(c.length) + live_offset(live_parameter(live, 5), 5);
+        const int length = int(c.length) + live_offset(live_parameter(live, static_cast<unsigned>(params::Id::Tempo)), 5);
         c.length = length < 0 ? 0 : length > 5 ? 5 : opxy::u32(length);
     }
     return EffectiveControls{c, cents};
@@ -130,8 +131,8 @@ inline void drum_panel(opxy::PadSettings value, const opxy::SampleRegion& saved,
     const Controls c = effective.pad;
     panel.pitch_cents = effective.pitch_cents;
     panel.repeat = !c.once;
-    panel.reverse = live_mode(live_parameter(live, 4), saved.reverse);
-    panel.level = live_parameter(live, 7);
+    panel.reverse = live_mode(live_parameter(live, static_cast<unsigned>(params::Id::Reverse)), saved.reverse);
+    panel.level = live_parameter(live, static_cast<unsigned>(params::Id::Volume));
     if (c.bpm_x10) {
         char* text = panel.shifted[0];
         if (c.bpm_x10 >= 1000) *text++ = char('0' + c.bpm_x10 / 1000);

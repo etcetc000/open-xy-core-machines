@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/q31.hpp>
-#include <opxy/types.hpp>
+#include <opxy/math/Q31.hpp>
+#include <opxy/core/Types.hpp>
 namespace macroosc { namespace chunk_math {
 opxy::u32 phase_delta(opxy::u32 numerator, unsigned size);
 // The same quotient inline, for a loop with registers to spare.

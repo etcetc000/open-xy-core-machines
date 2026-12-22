@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Capicola derivative-crossing analysis, prepared outside the audio callback.
 #pragma once
-#include <opxy/sample.hpp>
-#include <opxy/sample_analysis.hpp>
+#include <opxy/sampling/SampleView.hpp>
+#include <opxy/sampling/Analysis.hpp>
 
 namespace timestretch { namespace sample_analysis {
 using opxy::u32;
@@ -228,23 +228,23 @@ inline bool prepare_begin(Preparation& job, const opxy::SampleView& sample, opxy
 }
 inline opxy::PrepareStatus prepare_step(Preparation& job, opxy::u32 frames, opxy::u32& cursor) {
     const opxy::SampleView sample = job.builder.analysis.sample;
-    if (job.failed || !sample_analysis::valid_sample(sample)) return opxy::prepare_failed;
-    if (job.done) { cursor = sample.frames; return opxy::prepare_done; }
+    if (job.failed || !sample_analysis::valid_sample(sample)) return opxy::PrepareStatus::prepare_failed;
+    if (job.done) { cursor = sample.frames; return opxy::PrepareStatus::prepare_done; }
     const bool complete = sample_analysis::prepare(job.builder, frames);
     cursor = (job.channel * sample.frames + job.builder.cursor) / sample.channels;
-    if (job.builder.failed) { job.failed = true; return opxy::prepare_failed; }
-    if (!complete) return opxy::prepare_running;
+    if (job.builder.failed) { job.failed = true; return opxy::PrepareStatus::prepare_failed; }
+    if (!complete) return opxy::PrepareStatus::prepare_running;
     const opxy::u32 used = sample_analysis::bitmap_words(sample.frames);
     job.storage[job.channel * 2] = job.builder.keys;
     job.storage[job.channel * 2 + 1] = job.builder.analysis.activity;
     job.used += used;
-    if (++job.channel == sample.channels) { job.done = true; return opxy::prepare_done; }
+    if (++job.channel == sample.channels) { job.done = true; return opxy::PrepareStatus::prepare_done; }
     // Starting the other channel clears no sample-sized memory and does no
     // analysis, so this invocation still observes the caller's frame budget.
     const bool started =
         sample_analysis::begin(job.builder, sample, job.storage + job.used, job.capacity - job.used, job.channel);
     job.failed = !started;
-    return started ? opxy::prepare_running : opxy::prepare_failed;
+    return started ? opxy::PrepareStatus::prepare_running : opxy::PrepareStatus::prepare_failed;
 }
 inline bool prepared(const Preparation& job, opxy::SampleAnalysis& out) {
     if (!job.done || job.failed) return false;

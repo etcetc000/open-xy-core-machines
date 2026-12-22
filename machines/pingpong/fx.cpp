@@ -1,5 +1,6 @@
+#include <opxy_generated/pingpong/parameters.hpp>
 #include "core.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // A ping-pong delay: the input repeats on the left, then on the right, then on
 // the left again, each repeat a little quieter and darker. A send effect: it
@@ -74,8 +75,9 @@ void process(State& state, opxy::Buffer buffer, const opxy::Transport& transport
     }
     i32* const left_line = buffer.words;
     i32* const right_line = buffer.words + kLine;
-    const i32 delay = delay_for(parameters[0], parameters[1], transport.bpm_x10);
-    const i32 feedback = opxy::q31::multiply(control(parameters[2]), kMostFeedback);
+    const auto word = [parameters](params::Id id) { return parameters[static_cast<unsigned>(id)]; };
+    const i32 delay = delay_for(word(params::Id::Size), word(params::Id::Fine), transport.bpm_x10);
+    const i32 feedback = opxy::q31::multiply(control(word(params::Id::Feedback)), kMostFeedback);
     const i32 tone = add(kDarkest, opxy::q31::multiply(kTone, kMaximum - kDarkest));
     if (!state.delay) state.delay = delay;  // start at the set time, not gliding from zero
     for (unsigned i = 0; i < opxy::block_frames; ++i) {

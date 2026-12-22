@@ -31,7 +31,7 @@
 #pragma once
 
 #include "stmlib/stmlib.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace stmlib {
 
