@@ -13,8 +13,7 @@ permissions:
   contents: read
 env:
   OPEN_XY_REPOSITORY: etcetc000/open-xy
-  # Pin the v2 SDK contract while the stacked SDK changes are under review.
-  OPEN_XY_REF: 39860ccf391e4c338bb05eb74de000b4fda5f4de
+  OPEN_XY_REF: staging
 jobs:
   machines:
     runs-on: ubuntu-latest
