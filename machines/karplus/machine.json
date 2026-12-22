@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.5",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "A plucked string: a pick excites a tuned delay line that rings and fades.",
   "presetDefaults": {

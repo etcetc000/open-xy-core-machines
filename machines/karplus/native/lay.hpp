@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/native.hpp>
-#include <opxy/types.hpp>
+#include <opxy/system/Native.hpp>
+#include <opxy/core/Types.hpp>
 
 // Laying a block's share of a pluck into the lines (engine.cpp's lay): a
 // firmware build runs native/lay.s (opxy/native.hpp); elsewhere, and for

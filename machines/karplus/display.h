@@ -1,6 +1,6 @@
 #pragma once
 #include <opxy_generated/karplus/parameters.hpp>
-#include <opxy/draw.hpp>
+#include <opxy/ui/Drawing.hpp>
 
 namespace karplus {
 // Matches resources.display in definition.json: paths, points, nodes, texts, palette.

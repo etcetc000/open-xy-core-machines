@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 // Where the Pick control plucks the string, shared by the sound and the screen.
 namespace karplus {

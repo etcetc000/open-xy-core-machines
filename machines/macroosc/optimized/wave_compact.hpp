@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 namespace macroosc {
 // One aligned word carries a signed16 base and exact signed16 slope.
 extern const uint32_t wave_compact[32768];

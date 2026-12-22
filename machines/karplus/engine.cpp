@@ -3,7 +3,7 @@
 #include "native/lay.hpp"
 #include "native/ring.hpp"
 #include "pick.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // A plucked string (Karplus-Strong): a pluck circulates in a delay line one
 // period long, losing a little treble and energy every pass, and a pickup at

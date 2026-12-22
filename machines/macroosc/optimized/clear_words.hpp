@@ -1,6 +1,6 @@
 #pragma once
 #include <stddef.h>
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc {
 // Zero `bytes` (a multiple of four) from a word-aligned address, a word at a

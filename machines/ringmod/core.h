@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/effect.hpp>
+#include <opxy/effect/Effect.hpp>
 
 namespace ringmod {
 struct State {

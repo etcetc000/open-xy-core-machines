@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace timestretch {
 static inline opxy::u32 pitch_ratio(int semitones) {
     static const opxy::u32 ratios[] = {

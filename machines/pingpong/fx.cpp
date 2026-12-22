@@ -1,6 +1,6 @@
 #include <opxy_generated/pingpong/parameters.hpp>
 #include "core.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // A ping-pong delay: the input repeats on the left, then on the right, then on
 // the left again, each repeat a little quieter and darker. A send effect: it

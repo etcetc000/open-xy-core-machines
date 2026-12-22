@@ -1,7 +1,7 @@
 #pragma once
-#include <opxy/native.hpp>
-#include <opxy/divide.hpp>
-#include <opxy/types.hpp>
+#include <opxy/system/Native.hpp>
+#include <opxy/math/Divide.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace macroosc { namespace native {
 using namespace opxy;

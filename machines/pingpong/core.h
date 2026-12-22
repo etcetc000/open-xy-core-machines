@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/effect.hpp>
+#include <opxy/effect/Effect.hpp>
 
 namespace pingpong {
 // One second per side: two lines of Q31 samples, as stock's delay keeps.
