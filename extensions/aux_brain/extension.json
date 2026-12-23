@@ -7,5 +7,6 @@
   "actions": [],
   "capabilities": [
     "aux_brain"
-  ]
+  ],
+  "sdk": "^2.0"
 }

@@ -1,5 +1,5 @@
-#include <opxy/extension.hpp>
-#include <opxy/double_tap.hpp>
+#include <opxy/extension/Extension.hpp>
+#include <opxy/extension/DoubleTap.hpp>
 #include "history.hpp"
 
 namespace opxy { namespace extensions { namespace capture {
