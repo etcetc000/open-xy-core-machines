@@ -5,5 +5,8 @@
   "note": "Recording still stops at 20 seconds.",
   "claims": [],
   "actions": [],
-  "capabilities": ["long_samples"]
+  "capabilities": [
+    "long_samples"
+  ],
+  "sdk": "^2.0"
 }
