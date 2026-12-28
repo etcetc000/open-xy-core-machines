@@ -1,0 +1,104 @@
+# Four LFOs · Multi LFO 009
+
+Experimental build-time extension for OP-XY OS 1.2.1. Each track with
+a stock LFO page has four slots, including its original LFO. This covers the
+eight instrument tracks and all eight Aux positions, including FX I and FX II.
+Aux machines that own M4 retain their page unless they opt into the shared LFO.
+
+## Controls and projects
+
+- Open the M4 LFO page. Hold Shift and turn encoder 1 to choose
+  LFO 1–4. The popup shows the selected number. Use M4 to toggle that LFO.
+- A fresh slot copies the previous settings and starts off. Enabled slots
+  keep running in the background. All enabled slots can animate knobs on
+  the selected track. Offsets on the same knob add together and can cancel.
+  The display samples the last reported voice and can miss fast changes.
+- Aux slots use the stock Aux oscillator and destinations. A send effect
+  still offers its first four effect controls. Switching slots does not add
+  destinations or change a machine's routing.
+- Only the selected slot follows presets, patterns, pattern copy and step
+  locks. Switching slots can interrupt a lock. The other slots belong to
+  the track. New and randomized projects start with the extra slots cleared.
+- Keep the companion `.oxy` file with the `.xy` project when moving or
+  backing it up. It holds the slot selection and the three background copies.
+
+The version 3 companion reads older instrument-only sections and starts
+those projects with all extra Aux slots off. Keep a backup before going back
+to older firmware, which cannot read version 3.
+
+## Add to a build
+
+Use the **matching Multi LFO 009 SDK**. The manifest requests the
+`multi_lfo` capability. The SDK supplies its page, audio and project hooks.
+The SDK version range alone cannot guarantee those hooks are present.
+This extension is built into firmware and cannot be loaded as a standalone
+`.xymod` or installed through the published browser kit.
+
+Keep this repository next to the matching SDK. From the SDK root, run
+
+```sh
+python sdk.py test --extension ../open-xy-core-machines/extensions/multi_lfo
+```
+
+Add `--extension ../open-xy-core-machines/extensions/multi_lfo` to your
+native build. To include the optional CPU optimizations, add
+`--extension extensions/cpu`. The matching SDK also includes a test
+collection in `docs/multi-lfo-hardware.json`, which already lists Four LFOs.
+Follow the matching SDK's `docs/build.md` for the pinned tools and private
+stock OS. Keep stock and output outside the source folders. Use a fresh output
+directory. Back up projects and samples and check recovery before installation.
+
+## Performance and limits
+
+With CPU enabled, the instrument renderer uses 576 bytes of L1 for parameter
+restores. The audio processor can reserve 24 KiB of the shared L2 data pool, leaving 488 KiB for
+effects even with the extra slots muted. If the reservation fails, the extra
+states stay in DDR. Wide L2 alone does not allocate that data. The machine
+code budget is unchanged.
+
+The audio processor saves each background reading and sends at most one
+extra display packet every 32 ms. The GUI calculates the offsets. Animation
+uses ordinary memory and does not reserve additional L1 or L2 space.
+
+009 still needs a hardware pass. High polyphony with several LFOs per track
+can exceed the block budget and trigger voice cuts. Check CPU margin before
+adding more tracks. Verify startup, project reloads, background Duck and Element
+behavior and both sends on a disposable project at low volume.
+
+## Audible checks
+
+1. On track 1 choose a sustained, bright stock synth patch. Hold a note or loop
+   a long chord. Open M4. Set a slow, shallow pulse on an audible destination.
+2. Hold Shift and turn encoder 1 clockwise. Check for **LFO 2**. A fresh slot
+   copies the preceding settings and starts off. Listen for LFO 1 while 2 is
+   still off. Enable 2 with M4, choose a different destination and rate.
+3. Repeat for 3 and 4. For example, try filter cutoff, pitch at low depth,
+   a timbre control and pan where available. Use four different rates. Cycle
+   both directions, including 4 to 1. Listen for all four together. Watch the destination
+   knobs with another slot selected, then toggle each slot individually.
+   Only its contribution should drop and return.
+4. Switch pages and immediately enable and edit the newly shown LFO. Repeat
+   quickly. Note any missing modulation, doubling, clicks or loss of phase.
+5. Test on tracks 2–8, including a different patch on two tracks. Change track
+   selection during playback. On each Aux LFO page, test with the shown slot off and
+   the other three enabled. Check FX I and FX II separately and together,
+   including a stock effect and a custom effect. Check the CV shared page
+   and a controller that owns M4. Confirm other pages retain their controls.
+   Repeat on each instrument in the table. Start with moderate polyphony.
+   Record glitches and the number of voices and tracks.
+6. Save with LFO 3 showing, reload, then restart and reload. Check all four
+   settings, the selected number and the sound. Load a project saved without
+   the extension and check for stale copies. Keep the .oxy file beside the song.
+
+| Instrument | Four audible | Individual mute | Track switch | Reload | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Stock synth | | | | | |
+| Stock sampler | | | | | |
+| Stock drum | | | | | |
+| 2op FM | | | | | |
+| Karplus | | | | | |
+| Macro Osc | | | | | |
+| Timestretch | | | | | |
+| Aux 9-14 | | | | | |
+| FX I | | | | | |
+| FX II | | | | | |
