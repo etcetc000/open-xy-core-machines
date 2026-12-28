@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 011
+# Four LFOs · Multi LFO 012
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -28,7 +28,7 @@ to older firmware, which cannot read version 3.
 
 ## Add to a build
 
-Use the **matching Multi LFO 011 SDK**. The manifest requests the
+Use the **matching Multi LFO 012 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
@@ -53,9 +53,13 @@ directory. Back up projects and samples and check recovery before installation.
 The SDK saves the selected controls once per pass for all matching
 background LFOs. Track-only copies leave per-note processing to stock.
 When the first voice pass completes modulation, the renderer skips the
-second pass unless an LFO needs the audio buffer. The 011 SDK also checks
-the selected destination before calling the stock oscillator for a note.
-Live step locks still affect the selected slot.
+second pass unless an LFO needs the audio buffer. The renderer reads live
+controls for each note, so step locks still affect the selected slot.
+
+Idle Aux tracks check for pending edits before skipping background work.
+The renderer reuses table addresses and saves one original value for
+consecutive writes to the same parameter within a pass. Before running
+a late filter pass, it checks the current engine and filter again.
 
 With CPU enabled, the instrument renderer uses 576 bytes of L1 for parameter
 restores. The audio processor can reserve 24 KiB of the shared L2 data pool, leaving 488 KiB for
