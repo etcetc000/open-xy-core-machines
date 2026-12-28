@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 008
+# Four LFOs · Multi LFO 009
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -10,7 +10,9 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
 - Open the M4 LFO page. Hold Shift and turn encoder 1 to choose
   LFO 1–4. The popup shows the selected number. Use M4 to toggle that LFO.
 - A fresh slot copies the previous settings and starts off. Enabled slots
-  keep running in the background. Only the selected slot animates knobs.
+  keep running in the background. All enabled slots can animate knobs on
+  the selected track. Offsets on the same knob add together and can cancel.
+  The display samples the last reported voice and can miss fast changes.
 - Aux slots use the stock Aux oscillator and destinations. A send effect
   still offers its first four effect controls. Switching slots does not add
   destinations or change a machine's routing.
@@ -26,7 +28,7 @@ to older firmware, which cannot read version 3.
 
 ## Add to a build
 
-Use the **matching Multi LFO 008 SDK**. The manifest requests the
+Use the **matching Multi LFO 009 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
@@ -54,7 +56,11 @@ effects even with the extra slots muted. If the reservation fails, the extra
 states stay in DDR. Wide L2 alone does not allocate that data. The machine
 code budget is unchanged.
 
-008 still needs a hardware pass. High polyphony with several LFOs per track
+The audio processor saves each background reading and sends at most one
+extra display packet every 32 ms. The GUI calculates the offsets. Animation
+uses ordinary memory and does not reserve additional L1 or L2 space.
+
+009 still needs a hardware pass. High polyphony with several LFOs per track
 can exceed the block budget and trigger voice cuts. Check CPU margin before
 adding more tracks. Verify startup, project reloads, background Duck and Element
 behavior and both sends on a disposable project at low volume.
@@ -68,9 +74,9 @@ behavior and both sends on a disposable project at low volume.
    still off. Enable 2 with M4, choose a different destination and rate.
 3. Repeat for 3 and 4. For example, try filter cutoff, pitch at low depth,
    a timbre control and pan where available. Use four different rates. Cycle
-   both directions, including 4 to 1. Listen for all four together. Only the
-   selected LFO animates knobs. Toggle each off and on individually. Only that
-   modulation should drop and return.
+   both directions, including 4 to 1. Listen for all four together. Watch the destination
+   knobs with another slot selected, then toggle each slot individually.
+   Only its contribution should drop and return.
 4. Switch pages and immediately enable and edit the newly shown LFO. Repeat
    quickly. Note any missing modulation, doubling, clicks or loss of phase.
 5. Test on tracks 2–8, including a different patch on two tracks. Change track
