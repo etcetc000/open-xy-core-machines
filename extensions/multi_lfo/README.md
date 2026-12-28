@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 012
+# Four LFOs · Multi LFO 013
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -16,19 +16,26 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
 - Aux slots use the stock Aux oscillator and destinations. A send effect
   still offers its first four effect controls. Switching slots does not add
   destinations or change a machine's routing.
-- Only the selected slot follows presets, patterns, pattern copy and step
-  locks. Switching slots can interrupt a lock. The other slots belong to
-  the track. New and randomized projects start with the extra slots cleared.
-- Keep the companion `.oxy` file with the `.xy` project when moving or
-  backing it up. It holds the slot selection and the three background copies.
+- Each pattern keeps all four LFOs and the selected number. Sound link
+  uses the linked sound's pattern. A new pattern inherits the current sound.
+  Full pattern copy and paste carries all four within the instrument group
+  or within the Aux group. Cross-group paste keeps the destination sound.
+- Presets, sound-only paste and step locks still address the selected slot.
+  Switching slots can interrupt a lock. New and randomized projects clear
+  the background slots. Checkpoint undo does not capture background slots.
+- Keep the companion `.oxy` with its `.xy` project. Stock stores the shown
+  slot's controls. The companion holds its number and the three other slots
+  for each pattern. Background changes travel two slots per GUI tick,
+  so changing several patterns together can take multiple frames.
 
-The version 3 companion reads older instrument-only sections and starts
-those projects with all extra Aux slots off. Keep a backup before going back
-to older firmware, which cannot read version 3.
+Version 4 reads older projects by giving each existing pattern its track's
+old background settings. Instrument-only saves start with the extra Aux
+slots off. Back up both files before downgrading. Older firmware cannot
+read the new section and may ignore a companion larger than 64 KiB.
 
 ## Add to a build
 
-Use the **matching Multi LFO 012 SDK**. The manifest requests the
+Use the **matching Multi LFO 013 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
@@ -97,9 +104,13 @@ behavior and both sends on a disposable project at low volume.
    and a controller that owns M4. Confirm other pages retain their controls.
    Repeat on each instrument in the table. Start with moderate polyphony.
    Record glitches and the number of voices and tracks.
-6. Save with LFO 3 showing, reload, then restart and reload. Check all four
-   settings, the selected number and the sound. Load a project saved without
-   the extension and check for stale copies. Keep the .oxy file beside the song.
+6. Make two patterns on one track. Give each a different selected slot,
+   rate, destination and mute combination. Switch by hand and through scenes,
+   then test sound link. Copy the whole pattern and edit the original.
+   Check the copy still plays independently. Repeat on both sends.
+7. Save with LFO 3 showing, reload, then restart and reload. Check the sound
+   and all four slots on both patterns. Load a project saved without the
+   extension and check for stale copies. Keep the .oxy file beside the song.
 
 | Instrument | Four audible | Individual mute | Track switch | Reload | Notes |
 | --- | --- | --- | --- | --- | --- |
