@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 009
+# Four LFOs · Multi LFO 010
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -28,7 +28,7 @@ to older firmware, which cannot read version 3.
 
 ## Add to a build
 
-Use the **matching Multi LFO 009 SDK**. The manifest requests the
+Use the **matching Multi LFO 010 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
@@ -50,6 +50,11 @@ directory. Back up projects and samples and check recovery before installation.
 
 ## Performance and limits
 
+The 010 SDK saves the selected controls once per pass for all matching
+background LFOs. Track-only copies leave per-note processing to stock.
+When the first voice pass completes modulation, the renderer skips the
+second pass unless an LFO needs the audio buffer.
+
 With CPU enabled, the instrument renderer uses 576 bytes of L1 for parameter
 restores. The audio processor can reserve 24 KiB of the shared L2 data pool, leaving 488 KiB for
 effects even with the extra slots muted. If the reservation fails, the extra
@@ -60,7 +65,7 @@ The audio processor saves each background reading and sends at most one
 extra display packet every 32 ms. The GUI calculates the offsets. Animation
 uses ordinary memory and does not reserve additional L1 or L2 space.
 
-009 still needs a hardware pass. High polyphony with several LFOs per track
+High polyphony with several LFOs per track
 can exceed the block budget and trigger voice cuts. Check CPU margin before
 adding more tracks. Verify startup, project reloads, background Duck and Element
 behavior and both sends on a disposable project at low volume.
