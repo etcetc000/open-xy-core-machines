@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 013
+# Four LFOs · Multi LFO 014
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -20,22 +20,29 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
   uses the linked sound's pattern. A new pattern inherits the current sound.
   Full pattern copy and paste carries all four within the instrument group
   or within the Aux group. Cross-group paste keeps the destination sound.
-- Presets, sound-only paste and step locks still address the selected slot.
-  Switching slots can interrupt a lock. New and randomized projects clear
-  the background slots. Checkpoint undo does not capture background slots.
-- Keep the companion `.oxy` with its `.xy` project. Stock stores the shown
-  slot's controls. The companion holds its number and the three other slots
-  for each pattern. Background changes travel two slots per GUI tick,
-  so changing several patterns together can take multiple frames.
+- Hold a step and turn a control on the selected LFO. Changing slots moves
+  its locks into the companion and brings the next slot's locks into the editor.
+  The project holds up to 8,192 hidden control values across all tracks.
+  At capacity a page change that would exceed the limit is refused.
+- Synth presets and sound-only copy carry the settings for all four LFOs and
+  the selected number. They keep the destination sequence and its locks.
+  Loading a plain synth preset selects LFO 1 and clears the other sounds.
+  Full pattern copy includes the hidden locks.
+- When a scene checkpoint controller is enabled, store, recall and one
+  undo include the background slots and their locks. A checkpoint lives in RAM.
+- Pattern changes send each changed track together. Each track consumes
+  the row at its next audio block. Different tracks can update on different blocks.
+- Keep the companion .oxy beside its .xy project. Stock stores the selected
+  oscillator and its locks. The companion stores the selection, other slots
+  and hidden locks. New or randomized projects clear the extra slots.
 
-Version 4 reads older projects by giving each existing pattern its track's
-old background settings. Instrument-only saves start with the extra Aux
-slots off. Back up both files before downgrading. Older firmware cannot
-read the new section and may ignore a companion larger than 64 KiB.
+014 reads previous saves. Projects without hidden locks use the 013 format.
+Hidden locks need version 5. Keep a backup of both files before downgrading.
+Older firmware can ignore the whole companion if it exceeds its size limit.
 
 ## Add to a build
 
-Use the **matching Multi LFO 013 SDK**. The manifest requests the
+Use the **matching Multi LFO 014 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
@@ -61,7 +68,7 @@ The SDK saves the selected controls once per pass for all matching
 background LFOs. Track-only copies leave per-note processing to stock.
 When the first voice pass completes modulation, the renderer skips the
 second pass unless an LFO needs the audio buffer. The renderer reads live
-controls for each note, so step locks still affect the selected slot.
+controls for each note. Hidden locks update the background settings on the sequencer pass.
 
 Idle Aux tracks check for pending edits before skipping background work.
 The renderer reuses table addresses and saves one original value for
