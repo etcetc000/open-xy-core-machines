@@ -18,7 +18,7 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
   destinations or change a machine's routing.
 - Only the selected slot follows presets, patterns, pattern copy and step
   locks. Switching slots can interrupt a lock. The other slots belong to
-  the track. A new project may retain copies until a project is loaded.
+  the track. New and randomized projects start with the extra slots cleared.
 - Keep the companion `.oxy` file with the `.xy` project when moving or
   backing it up. It holds the slot selection and the three background copies.
 
