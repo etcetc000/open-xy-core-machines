@@ -57,10 +57,10 @@ page. It is off by default. It comes as a file, `multi_lfo.xymod`, that Open-XY
 0.9.3 or later loads. Without the file, or with it turned off, the LFO page is
 stock's.
 
-Saving a project while Four LFOs is off keeps only the selected LFO of each
-pattern: the other three and their locks are dropped from the companion.
+While Four LFOs is off, a project plays the selected LFO of each pattern.
+Saving it keeps the other three and their locks as they were.
 
-For a native build the manifest requests the `multi_lfo` capability. The SDK
+For a native build without the startup loader the manifest requests the `multi_lfo` capability. The SDK
 supplies its page, audio and project hooks.
 From the SDK root, check it with
 
