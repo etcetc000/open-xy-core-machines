@@ -1,6 +1,6 @@
 # Four LFOs · Multi LFO 017
 
-Experimental extension for OP-XY OS 1.2.1. Each track with
+Extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
 eight instrument tracks and all eight Aux positions, including FX I and FX II.
 Aux machines that own M4 retain their page unless they opt into the shared LFO.
@@ -52,7 +52,7 @@ Older firmware can ignore the whole companion if it exceeds its size limit.
 
 ## Add to a build
 
-In the Open-XY builder, select **Four LFOs (experimental)** on the Extensions
+In the Open-XY builder, select **Four LFOs** on the Extensions
 page. It is off by default. It comes as a file, `multi_lfo.xymod`, that Open-XY
 0.9.3 or later loads. Without the file, or with it turned off, the LFO page is
 stock's.
