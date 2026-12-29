@@ -12,7 +12,8 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
 - On the stock LFO page, the dots at left are slots 1 through 4 from top
   to bottom. The outer ring marks the selected slot, even when off.
   Hollow dots are off. A filled dot pulses with the reported waveform.
-  Amount sets peak brightness. Random follows the waveform even when
+  Amount sets peak brightness. Value dots have extra contrast near the
+  waveform midpoint. Random follows the waveform even when
   short notes reduce the destination gain. A zero depth stays dim. Slots without
   live feedback show their configured depth. Tremolo uses the larger of
   the pitch and volume settings. Quick changes can fall between frames.
@@ -26,16 +27,22 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
   still offers its first four effect controls. Switching slots does not add
   destinations or change a machine's routing.
 - Each pattern keeps all four LFOs and the selected number. Sound link
-  uses the linked sound's pattern. A new pattern inherits the current sound.
+  uses the linked sound and applies the scene's locks by LFO number.
+  A new pattern inherits the scene pattern's settings even when another
+  pattern supplies the linked sound.
   Full pattern copy and paste carries all four within the instrument group
   or within the Aux group. Cross-group paste keeps the destination sound.
 - Hold a step and turn a control on the selected LFO. Changing slots moves
   its locks into the companion and brings the next slot's locks into the editor.
   The project holds up to 8,192 hidden control values across all tracks.
-  At capacity a page change that would exceed the limit is refused.
+  A page change or full pattern paste that would exceed the limit leaves
+  the destination unchanged.
 - Synth presets and sound-only copy carry the settings for all four LFOs and
   the selected number. They keep the destination sequence and its locks.
   Loading a plain synth preset selects LFO 1 and clears the other sounds.
+  If the saved selection would exceed the lock limit, the imported front
+  sound goes on the current page. The two imported slots trade places
+  while the destination locks keep their original LFO numbers.
   Full pattern copy includes the hidden locks.
 - When a scene checkpoint controller is enabled, store, recall and one
   undo include the background slots and their locks. A checkpoint lives in RAM.
