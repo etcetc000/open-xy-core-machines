@@ -53,26 +53,20 @@ Older firmware can ignore the whole companion if it exceeds its size limit.
 ## Add to a build
 
 In the Open-XY builder, select **Four LFOs (experimental)** on the Extensions
-page. It is off by default. It is part of the firmware, so adding or removing it
-takes a new build. It cannot be loaded as a standalone `.xymod`.
+page. It is off by default. It comes as a file, `multi_lfo.xymod`, that Open-XY
+0.9.3 or later loads. Without the file, or with it turned off, the LFO page is
+stock's.
 
-For a native build use Open-XY 0.9.3 or later. The manifest requests the
-`multi_lfo` capability. The SDK supplies its page, audio and project hooks.
-The SDK version range alone cannot guarantee those hooks are present.
+Saving a project while Four LFOs is off keeps only the selected LFO of each
+pattern: the other three and their locks are dropped from the companion.
 
-Keep this repository next to the SDK. From the SDK root, run
+For a native build the manifest requests the `multi_lfo` capability. The SDK
+supplies its page, audio and project hooks.
+From the SDK root, check it with
 
 ```sh
 python sdk.py test --extension ../open-xy-core-machines/extensions/multi_lfo
 ```
-
-Add `--extension ../open-xy-core-machines/extensions/multi_lfo` to your
-native build. To include the optional CPU optimizations, add
-`--extension extensions/cpu`. The matching SDK also includes a test
-collection in `docs/multi-lfo-hardware.json`, which already lists Four LFOs.
-Follow the matching SDK's `docs/build.md` for the pinned tools and private
-stock OS. Keep stock and output outside the source folders. Use a fresh output
-directory. Back up projects and samples and check recovery before installation.
 
 ## Performance and limits
 
