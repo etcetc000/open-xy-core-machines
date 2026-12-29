@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 012
+# Four LFOs · Multi LFO 016
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -9,6 +9,16 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
 
 - Open the M4 LFO page. Hold Shift and turn encoder 1 to choose
   LFO 1–4. The popup shows the selected number. Use M4 to toggle that LFO.
+- On the stock LFO page, the dots at left are slots 1 through 4 from top
+  to bottom. The outer ring marks the selected slot, even when off.
+  Hollow dots are off. A filled dot pulses with the reported waveform.
+  Amount sets peak brightness. Value dots have extra contrast near the
+  waveform midpoint. Random follows the waveform even when
+  short notes reduce the destination gain. A zero depth stays dim. Slots without
+  live feedback show their configured depth. Tremolo uses the larger of
+  the pitch and volume settings. Quick changes can fall between frames.
+  The GUI keeps the latest complete set of background readings for the
+  whole frame, using the same data as knob animation.
 - A fresh slot copies the previous settings and starts off. Enabled slots
   keep running in the background. All enabled slots can animate knobs on
   the selected track. Offsets on the same knob add together and can cancel.
@@ -16,19 +26,39 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
 - Aux slots use the stock Aux oscillator and destinations. A send effect
   still offers its first four effect controls. Switching slots does not add
   destinations or change a machine's routing.
-- Only the selected slot follows presets, patterns, pattern copy and step
-  locks. Switching slots can interrupt a lock. The other slots belong to
-  the track. New and randomized projects start with the extra slots cleared.
-- Keep the companion `.oxy` file with the `.xy` project when moving or
-  backing it up. It holds the slot selection and the three background copies.
+- Each pattern keeps all four LFOs and the selected number. Sound link
+  uses the linked sound and applies the scene's locks by LFO number.
+  A new pattern inherits the scene pattern's settings even when another
+  pattern supplies the linked sound.
+  Full pattern copy and paste carries all four within the instrument group
+  or within the Aux group. Cross-group paste keeps the destination sound.
+- Hold a step and turn a control on the selected LFO. Changing slots moves
+  its locks into the companion and brings the next slot's locks into the editor.
+  The project holds up to 8,192 hidden control values across all tracks.
+  A page change or full pattern paste that would exceed the limit leaves
+  the destination unchanged.
+- Synth presets and sound-only copy carry the settings for all four LFOs and
+  the selected number. They keep the destination sequence and its locks.
+  Loading a plain synth preset selects LFO 1 and clears the other sounds.
+  If the saved selection would exceed the lock limit, the imported front
+  sound goes on the current page. The two imported slots trade places
+  while the destination locks keep their original LFO numbers.
+  Full pattern copy includes the hidden locks.
+- When a scene checkpoint controller is enabled, store, recall and one
+  undo include the background slots and their locks. A checkpoint lives in RAM.
+- Pattern changes send each changed track together. Each track consumes
+  the row at its next audio block. Different tracks can update on different blocks.
+- Keep the companion .oxy beside its .xy project. Stock stores the selected
+  oscillator and its locks. The companion stores the selection, other slots
+  and hidden locks. New or randomized projects clear the extra slots.
 
-The version 3 companion reads older instrument-only sections and starts
-those projects with all extra Aux slots off. Keep a backup before going back
-to older firmware, which cannot read version 3.
+016 reads previous saves. Projects without hidden locks use the 013 format.
+Hidden locks need version 5. Keep a backup of both files before downgrading.
+Older firmware can ignore the whole companion if it exceeds its size limit.
 
 ## Add to a build
 
-Use the **matching Multi LFO 012 SDK**. The manifest requests the
+Use the **matching Multi LFO 016 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
@@ -54,7 +84,7 @@ The SDK saves the selected controls once per pass for all matching
 background LFOs. Track-only copies leave per-note processing to stock.
 When the first voice pass completes modulation, the renderer skips the
 second pass unless an LFO needs the audio buffer. The renderer reads live
-controls for each note, so step locks still affect the selected slot.
+controls for each note. Hidden locks update the background settings on the sequencer pass.
 
 Idle Aux tracks check for pending edits before skipping background work.
 The renderer reuses table addresses and saves one original value for
@@ -97,9 +127,13 @@ behavior and both sends on a disposable project at low volume.
    and a controller that owns M4. Confirm other pages retain their controls.
    Repeat on each instrument in the table. Start with moderate polyphony.
    Record glitches and the number of voices and tracks.
-6. Save with LFO 3 showing, reload, then restart and reload. Check all four
-   settings, the selected number and the sound. Load a project saved without
-   the extension and check for stale copies. Keep the .oxy file beside the song.
+6. Make two patterns on one track. Give each a different selected slot,
+   rate, destination and mute combination. Switch by hand and through scenes,
+   then test sound link. Copy the whole pattern and edit the original.
+   Check the copy still plays independently. Repeat on both sends.
+7. Save with LFO 3 showing, reload, then restart and reload. Check the sound
+   and all four slots on both patterns. Load a project saved without the
+   extension and check for stale copies. Keep the .oxy file beside the song.
 
 | Instrument | Four audible | Individual mute | Track switch | Reload | Notes |
 | --- | --- | --- | --- | --- | --- |
