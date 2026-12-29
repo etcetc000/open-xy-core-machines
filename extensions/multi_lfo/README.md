@@ -1,6 +1,6 @@
 # Four LFOs · Multi LFO 017
 
-Experimental build-time extension for OP-XY OS 1.2.1. Each track with
+Experimental extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
 eight instrument tracks and all eight Aux positions, including FX I and FX II.
 Aux machines that own M4 retain their page unless they opt into the shared LFO.
@@ -52,25 +52,21 @@ Older firmware can ignore the whole companion if it exceeds its size limit.
 
 ## Add to a build
 
-Use the **matching Multi LFO 017 SDK**. The manifest requests the
-`multi_lfo` capability. The SDK supplies its page, audio and project hooks.
-The SDK version range alone cannot guarantee those hooks are present.
-This extension is built into firmware and cannot be loaded as a standalone
-`.xymod` or installed through the published browser kit.
+In the Open-XY builder, select **Four LFOs (experimental)** on the Extensions
+page. It is off by default. It comes as a file, `multi_lfo.xymod`, that Open-XY
+0.9.3 or later loads. Without the file, or with it turned off, the LFO page is
+stock's.
 
-Keep this repository next to the matching SDK. From the SDK root, run
+While Four LFOs is off, a project plays the selected LFO of each pattern.
+Saving it keeps the other three and their locks as they were.
+
+For a native build without the startup loader the manifest requests the `multi_lfo` capability. The SDK
+supplies its page, audio and project hooks.
+From the SDK root, check it with
 
 ```sh
 python sdk.py test --extension ../open-xy-core-machines/extensions/multi_lfo
 ```
-
-Add `--extension ../open-xy-core-machines/extensions/multi_lfo` to your
-native build. To include the optional CPU optimizations, add
-`--extension extensions/cpu`. The matching SDK also includes a test
-collection in `docs/multi-lfo-hardware.json`, which already lists Four LFOs.
-Follow the matching SDK's `docs/build.md` for the pinned tools and private
-stock OS. Keep stock and output outside the source folders. Use a fresh output
-directory. Back up projects and samples and check recovery before installation.
 
 ## Performance and limits
 
