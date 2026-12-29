@@ -1,6 +1,6 @@
 # Four LFOs · Multi LFO 017
 
-Experimental build-time extension for OP-XY OS 1.2.1. Each track with
+Experimental extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
 eight instrument tracks and all eight Aux positions, including FX I and FX II.
 Aux machines that own M4 retain their page unless they opt into the shared LFO.
@@ -52,13 +52,15 @@ Older firmware can ignore the whole companion if it exceeds its size limit.
 
 ## Add to a build
 
-Use the **matching Multi LFO 017 SDK**. The manifest requests the
+In the Open-XY builder, select **Four LFOs (experimental)** on the Extensions
+page. It is off by default. It is part of the firmware, so adding or removing it
+takes a new build. It cannot be loaded as a standalone `.xymod`.
+
+For a native build use Open-XY 0.9.3 or later. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
-This extension is built into firmware and cannot be loaded as a standalone
-`.xymod` or installed through the published browser kit.
 
-Keep this repository next to the matching SDK. From the SDK root, run
+Keep this repository next to the SDK. From the SDK root, run
 
 ```sh
 python sdk.py test --extension ../open-xy-core-machines/extensions/multi_lfo
