@@ -1,4 +1,4 @@
-# Four LFOs · Multi LFO 016
+# Four LFOs · Multi LFO 017
 
 Experimental build-time extension for OP-XY OS 1.2.1. Each track with
 a stock LFO page has four slots, including its original LFO. This covers the
@@ -11,14 +11,8 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
   LFO 1–4. The popup shows the selected number. Use M4 to toggle that LFO.
 - On the stock LFO page, the dots at left are slots 1 through 4 from top
   to bottom. The outer ring marks the selected slot, even when off.
-  Hollow dots are off. A filled dot pulses with the reported waveform.
-  Amount sets peak brightness. Value dots have extra contrast near the
-  waveform midpoint. Random follows the waveform even when
-  short notes reduce the destination gain. A zero depth stays dim. Slots without
-  live feedback show their configured depth. Tremolo uses the larger of
-  the pitch and volume settings. Quick changes can fall between frames.
-  The GUI keeps the latest complete set of background readings for the
-  whole frame, using the same data as knob animation.
+  Hollow dots are off. Solid white dots are on, even at zero depth.
+  The dots stay steady during playback.
 - A fresh slot copies the previous settings and starts off. Enabled slots
   keep running in the background. All enabled slots can animate knobs on
   the selected track. Offsets on the same knob add together and can cancel.
@@ -52,13 +46,13 @@ Aux machines that own M4 retain their page unless they opt into the shared LFO.
   oscillator and its locks. The companion stores the selection, other slots
   and hidden locks. New or randomized projects clear the extra slots.
 
-016 reads previous saves. Projects without hidden locks use the 013 format.
+017 reads previous saves. Projects without hidden locks use the 013 format.
 Hidden locks need version 5. Keep a backup of both files before downgrading.
 Older firmware can ignore the whole companion if it exceeds its size limit.
 
 ## Add to a build
 
-Use the **matching Multi LFO 016 SDK**. The manifest requests the
+Use the **matching Multi LFO 017 SDK**. The manifest requests the
 `multi_lfo` capability. The SDK supplies its page, audio and project hooks.
 The SDK version range alone cannot guarantee those hooks are present.
 This extension is built into firmware and cannot be loaded as a standalone
