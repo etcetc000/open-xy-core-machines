@@ -2,7 +2,7 @@
   "id": "multi_lfo",
   "name": "Four LFOs",
   "description": "Run up to four LFOs on any instrument or Aux track with an LFO page, including both sends. Hold Shift and turn encoder 1 to switch.",
-  "note": "Experimental. Four dots show enabled slots and depth. The ring marks the selected LFO.",
+  "note": "Experimental. Solid dots are on. Hollow dots are off. The ring marks the selected LFO.",
   "claims": [],
   "actions": [],
   "capabilities": [
