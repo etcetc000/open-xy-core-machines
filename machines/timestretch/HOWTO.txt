@@ -1,0 +1,1 @@
+Instrument > Shift + M1. Load a loop on a pad. Hold Shift and press knob 2 to choose length or source BPM, then turn to set it. Shift + knob 3 selects repitch or timestretch. Release Shift and click 4 to toggle looping.
