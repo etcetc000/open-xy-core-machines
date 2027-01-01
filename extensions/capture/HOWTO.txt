@@ -1,0 +1,1 @@
+While the sequencer plays and Record is off, play a phrase on the track. Double-tap REC to replace its sequence with what you just played. This replaces existing notes. Use Undo if you want the old phrase back.

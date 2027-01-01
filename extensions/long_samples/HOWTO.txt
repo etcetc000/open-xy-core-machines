@@ -1,0 +1,1 @@
+Use a sampler or drum track and load a sample as usual. This extension automatically raises the maximum length from 20 to 23.8 seconds. Try a loop just over 20 seconds and adjust its end point.

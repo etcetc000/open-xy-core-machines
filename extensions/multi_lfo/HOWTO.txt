@@ -1,0 +1,1 @@
+Open M4 on a track with an LFO page. Hold Shift and turn knob 1 to select LFO 1-4. Release Shift and press M4 to toggle that slot. Set its target, rate and depth. The ring marks the selection. Solid dots are on.
